@@ -32,6 +32,15 @@ export default function Portfolio() {
       link: "https://pcnest.netlify.app",
       github: "https://github.com/Justinnnn15/PCBUILDER",
     },
+    {
+      title: "BillGuard",
+      description:
+        "An AI-powered hospital bill verification tool that extracts charges and identifies potential discrepancies.",
+      tech: ["AI Bill Analysis", "Charge Extraction", "Discrepancy Detection"],
+      image: "/billguard.png",
+      link: "https://billguardd.netlify.app/",
+      github: "https://github.com/Justinnnn15/billguard-ph",
+    },
   ]
 
   const languagesSkills = ["JavaScript", "Python", "C++", "Java", "HTML", "CSS"]
@@ -193,7 +202,7 @@ export default function Portfolio() {
             About Me
           </motion.h2>
           <div className="grid lg:grid-cols-2 gap-12 md:gap-16 items-start">
-            {/* Left Side: Bio and Timeline */}
+            {/* Left Side: Bio, Timeline, and Quick Facts */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -212,29 +221,6 @@ export default function Portfolio() {
                 </p>
               </div>
               <Timeline events={timelineEvents} />
-            </motion.div>
-
-            {/* Right Side: Profile Picture and Quick Facts */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
-              {/* Profile Picture */}
-              <div className="relative group">
-                <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
-                <div className="relative bg-gradient-to-br from-gray-900/60 to-gray-800/40 backdrop-blur-lg rounded-3xl p-2 border border-gray-700/50">
-                  <Image
-                    src="/dp.jpg"
-                    alt="Justin Ian Aldevera"
-                    width={400}
-                    height={500}
-                    className="w-full rounded-3xl object-cover"
-                  />
-                </div>
-              </div>
-
               {/* Quick Facts Bento Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
@@ -255,6 +241,29 @@ export default function Portfolio() {
                   </motion.div>
                 ))}
               </div>
+            </motion.div>
+
+            {/* Right Side: Profile Picture */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              {/* Profile Picture */}
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
+                <div className="relative bg-gradient-to-br from-gray-900/60 to-gray-800/40 backdrop-blur-lg rounded-3xl p-2 border border-gray-700/50">
+                  <Image
+                    src="/dp.jpg"
+                    alt="Justin Ian Aldevera"
+                    width={400}
+                    height={500}
+                    className="w-full rounded-3xl object-cover"
+                  />
+                </div>
+              </div>
+
             </motion.div>
           </div>
         </div>
@@ -283,29 +292,36 @@ export default function Portfolio() {
               >
                 <SpotlightCard>
                   <CardContent className="p-6 md:p-8">
-                    <div className="h-40 bg-gradient-to-br from-indigo-600/20 to-purple-600/20 rounded-xl mb-6 flex items-center justify-center overflow-hidden">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        width={400}
-                        height={160}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <h3 className="text-xl md:text-2xl font-bold mb-4 text-white hover:text-indigo-400 transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-300 mb-6 leading-relaxed text-base md:text-lg">{project.description}</p>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 md:px-4 py-2 bg-indigo-600/20 text-indigo-300 rounded-full text-sm md:text-base font-medium border border-indigo-500/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                    >
+                      <div className="h-40 bg-gradient-to-br from-indigo-600/20 to-purple-600/20 rounded-xl mb-6 flex items-center justify-center overflow-hidden">
+                        <Image
+                          src={project.image || "/placeholder.svg"}
+                          alt={project.title}
+                          width={400}
+                          height={160}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold mb-4 text-white hover:text-indigo-400 transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                      <p className="text-gray-300 mb-6 leading-relaxed text-base md:text-lg">{project.description}</p>
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-3 md:px-4 py-2 bg-indigo-600/20 text-indigo-300 rounded-full text-sm md:text-base font-medium border border-indigo-500/20"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </a>
                     <div className="flex flex-col sm:flex-row gap-3">
                       <Button
                         size="sm"
@@ -315,15 +331,19 @@ export default function Portfolio() {
                         <ExternalLink className="w-4 h-4 mr-2" />
                         Live Demo
                       </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="border-gray-600 text-gray-300 hover:text-white hover:border-indigo-400 w-full sm:w-auto font-semibold bg-transparent"
-                        onClick={() => window.open(project.github, "_blank")}
-                      >
-                        <Github className="w-4 h-4 mr-2" />
-                        Source Code
-                      </Button>
+                      {project.github && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-gray-600 text-gray-300 hover:text-white hover:border-indigo-400 w-full sm:w-auto font-semibold bg-transparent"
+                          onClick={() => {
+                            if (project.github) window.open(project.github, "_blank")
+                          }}
+                        >
+                          <Github className="w-4 h-4 mr-2" />
+                          Source Code
+                        </Button>
+                      )}
                     </div>
                   </CardContent>
                 </SpotlightCard>
